@@ -66,6 +66,16 @@ set(ZSTD_LEGACY_SUPPORT OFF)
 set(ZSTD_BUILD_STATIC ON)
 set(ZSTD_BUILD_SHARED OFF)
 
+
+
+if (ANDROID)
+    message(STATUS "Android build: skipping nativefiledialog-extended")
+else()
+    add_subdirectory(src/contrib/nativefiledialog-extended)
+endif()
+
+
+
 add_subdirectory(src/tools/file_to_c)
 add_subdirectory(src/contrib/re-spirv)
 add_subdirectory(src/contrib/nativefiledialog-extended)
